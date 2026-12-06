@@ -229,7 +229,7 @@
       gap: 10px;
     }
 
-    select, input, button {
+    select, input, textarea, button {
       font-family: inherit;
       font-size: 0.92rem;
       border-radius: 8px;
@@ -239,12 +239,12 @@
       transition: all 0.2s;
     }
 
-    select, input {
+    select, input, textarea {
       background-color: #F8FAFC;
       color: var(--text-main);
     }
 
-    select:focus, input:focus {
+    select:focus, input:focus, textarea:focus {
       border-color: var(--primary);
       background-color: #FFFFFF;
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
@@ -264,6 +264,22 @@
     }
 
     .btn-primary:hover { background-color: var(--primary); }
+
+    .btn-secondary {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
 
     #search-results {
       margin-top: 12px;
@@ -331,12 +347,16 @@
       padding: 24px;
       border: 1px solid var(--border-color);
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      margin-bottom: 24px;
     }
+
+    .grid .card { margin-bottom: 0; }
 
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       margin-bottom: 18px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border-color);
@@ -526,6 +546,240 @@
       color: var(--text-main);
     }
 
+    /* 가정통신문 게시판 스타일 */
+    .notice-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .notice-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-chip {
+      background-color: var(--bg-main);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-chip.active, .filter-chip:hover {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .notice-search-wrap {
+      display: flex;
+      gap: 8px;
+      flex: 1;
+      max-width: 300px;
+    }
+
+    .notice-search-wrap input {
+      width: 100%;
+      padding: 7px 12px;
+      font-size: 0.86rem;
+    }
+
+    .notice-form-panel {
+      display: none;
+      background-color: #F8FAFC;
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .notice-form-panel.open { display: block; }
+
+    .notice-form-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .notice-form-panel textarea {
+      width: 100%;
+      min-height: 110px;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    .notice-form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .notice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .notice-row {
+      background-color: #F8FAFC;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .notice-row:hover {
+      background-color: var(--primary-light);
+      border-color: var(--primary-border);
+    }
+
+    .notice-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .notice-top-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .notice-cat-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: #E2E8F0;
+      color: var(--dark-navy);
+    }
+
+    .notice-cat-badge.urgent {
+      background-color: #FEF2F2;
+      color: #DC2626;
+      border: 1px solid #FECACA;
+    }
+
+    .notice-cat-badge.event {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .notice-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--dark-navy);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .notice-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .notice-arrow {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* 모달 */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 1000;
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      max-width: 580px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--dark-navy);
+    }
+
+    .modal-close-btn {
+      background: var(--bg-main);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body-text {
+      white-space: pre-line;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 18px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .btn-danger {
+      background-color: #FEF2F2;
+      color: #DC2626;
+      border: 1px solid #FECACA;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .empty-msg {
       color: var(--text-muted);
       font-size: 0.92rem;
@@ -538,6 +792,11 @@
       text-align: center;
       font-size: 0.82rem;
       color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .notice-form-row { grid-template-columns: 1fr; }
+      .notice-search-wrap { max-width: 100%; }
     }
 
     @media (max-width: 480px) {
@@ -671,9 +930,76 @@
       </ul>
     </section>
 
+    <!-- 가정통신문 게시판 카드 -->
+    <section class="card" id="notice-board-section">
+      <div class="card-header">
+        <div>
+          <h2>가정통신문 게시판</h2>
+          <span class="card-tag">FAMILY NEWSLETTER</span>
+        </div>
+        <button class="btn-secondary" onclick="toggleNoticeForm()">+ 가정통신문 작성</button>
+      </div>
+
+      <!-- 작성 폼 -->
+      <div class="notice-form-panel" id="notice-form-panel">
+        <div class="notice-form-row">
+          <select id="notice-category" title="분류">
+            <option value="notice">일반안내</option>
+            <option value="urgent">긴급공지</option>
+            <option value="event">행사·체험</option>
+          </select>
+          <input type="text" id="notice-title-input" placeholder="가정통신문 제목을 입력하세요" />
+        </div>
+        <div class="notice-form-row">
+          <input type="text" id="notice-author-input" placeholder="작성자 (예: 교무기획부, 2학년 1반)" />
+          <input type="text" id="notice-target-input" placeholder="대상 (예: 전교생 학부모, 2학년)" />
+        </div>
+        <textarea id="notice-content-input" placeholder="가정통신문 본문 내용을 입력하세요..."></textarea>
+        <div class="notice-form-actions">
+          <button class="date-nav-btn" onclick="toggleNoticeForm()">취소</button>
+          <button class="btn-primary" onclick="addNotice()">등록하기</button>
+        </div>
+      </div>
+
+      <!-- 필터 & 검색 바 -->
+      <div class="notice-toolbar">
+        <div class="notice-filters">
+          <button class="filter-chip active" data-cat="all" onclick="setNoticeFilter('all', this)">전체</button>
+          <button class="filter-chip" data-cat="urgent" onclick="setNoticeFilter('urgent', this)">긴급공지</button>
+          <button class="filter-chip" data-cat="notice" onclick="setNoticeFilter('notice', this)">일반안내</button>
+          <button class="filter-chip" data-cat="event" onclick="setNoticeFilter('event', this)">행사·체험</button>
+        </div>
+        <div class="notice-search-wrap">
+          <input type="text" id="notice-search-input" placeholder="제목·내용 검색" oninput="renderNotices()" />
+        </div>
+      </div>
+
+      <!-- 게시글 목록 -->
+      <div class="notice-list" id="notice-list"></div>
+    </section>
+
     <footer>
-      업스쿨 (UPSCHOOL) | LTE2E 소유자 지우가 제작하였습니다.
+      업스쿨 (UPSCHOOL) — Smart School Portal
     </footer>
+  </div>
+
+  <!-- 가정통신문 상세 보기 모달 -->
+  <div class="modal-backdrop" id="notice-modal" onclick="closeNoticeModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <span class="notice-cat-badge" id="modal-notice-badge" style="margin-bottom: 6px; display: inline-block;">일반안내</span>
+          <h3 class="modal-title" id="modal-notice-title">제목</h3>
+          <div class="notice-meta" id="modal-notice-meta" style="margin-top: 4px;">작성자 · 날짜</div>
+        </div>
+        <button class="modal-close-btn" onclick="closeNoticeModal()">닫기 ✕</button>
+      </div>
+      <div class="modal-body-text" id="modal-notice-content"></div>
+      <div class="modal-footer">
+        <span class="notice-meta" id="modal-notice-target">대상: -</span>
+        <button class="btn-danger" id="modal-delete-btn" onclick="deleteCurrentNotice()">삭제</button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -697,6 +1023,196 @@
     };
 
     // ==========================================
+    // 📋 가정통신문 게시판 상태 및 기능
+    // ==========================================
+    const NOTICE_STORAGE_KEY = 'upschool_notices_v1';
+    let currentNoticeFilter = 'all';
+    let activeModalNoticeId = null;
+
+    const defaultNotices = [
+      {
+        id: 'sample-1',
+        category: 'urgent',
+        title: '겨울철 등하교 안전 및 한파 대비 안내',
+        author: '학생안전부',
+        target: '전교생 및 학부모',
+        date: '2026-12-04',
+        content: '기온 하강에 대비하여 보온용 의류를 충분히 착용하고, 교내·통학로 미끄럼 사고에 유의해 주시기 바랍니다.\n\n등교 시간 지연이나 건강 이상이 있을 경우 담임교사에게 연락해 주세요.'
+      },
+      {
+        id: 'sample-2',
+        category: 'event',
+        title: '학년말 진로·체험 학습 프로그램 참여 안내',
+        author: '창의체험부',
+        target: '1~2학년 학생',
+        date: '2026-12-02',
+        content: '학년말 진로 탐색 활동 일정을 안내드립니다.\n\n세부 활동 장소와 준비물은 추후 반별 공지 및 가정통신문을 통해 다시 안내해 드릴 예정입니다.'
+      },
+      {
+        id: 'sample-3',
+        category: 'notice',
+        title: '학교 급식 알레르기 유발 식품 확인 및 영양 안내',
+        author: '영양교육실',
+        target: '전교생 학부모',
+        date: '2026-12-01',
+        content: '업스쿨 급식 메뉴 우측에 알레르기 유발 식품 표시가 함께 제공됩니다.\n\n특정 식품 알레르기가 있는 학생은 급식 메뉴를 미리 확인하고 주의해 주시기 바랍니다.'
+      }
+    ];
+
+    function loadNotices() {
+      try {
+        const raw = localStorage.getItem(NOTICE_STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(NOTICE_STORAGE_KEY, JSON.stringify(defaultNotices));
+          return [...defaultNotices];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...defaultNotices];
+      } catch (e) {
+        return [...defaultNotices];
+      }
+    }
+
+    function saveNotices(list) {
+      localStorage.setItem(NOTICE_STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function getCategoryLabel(cat) {
+      if (cat === 'urgent') return '긴급공지';
+      if (cat === 'event') return '행사·체험';
+      return '일반안내';
+    }
+
+    function toggleNoticeForm() {
+      const panel = document.getElementById('notice-form-panel');
+      panel.classList.toggle('open');
+      if (panel.classList.contains('open')) {
+        document.getElementById('notice-title-input').focus();
+      }
+    }
+
+    function setNoticeFilter(cat, btnEl) {
+      currentNoticeFilter = cat;
+      document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderNotices();
+    }
+
+    function addNotice() {
+      const category = document.getElementById('notice-category').value;
+      const title = document.getElementById('notice-title-input').value.trim();
+      const author = document.getElementById('notice-author-input').value.trim() || '학교 관리자';
+      const target = document.getElementById('notice-target-input').value.trim() || '전교생 및 학부모';
+      const content = document.getElementById('notice-content-input').value.trim();
+
+      if (!title || !content) {
+        alert('제목과 내용을 모두 입력해주세요!');
+        return;
+      }
+
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+
+      const newNotice = {
+        id: 'notice-' + Date.now(),
+        category,
+        title,
+        author,
+        target,
+        date: `${y}-${m}-${d}`,
+        content
+      };
+
+      const notices = loadNotices();
+      notices.unshift(newNotice);
+      saveNotices(notices);
+
+      document.getElementById('notice-title-input').value = '';
+      document.getElementById('notice-content-input').value = '';
+      document.getElementById('notice-form-panel').classList.remove('open');
+
+      renderNotices();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderNotices() {
+      const listEl = document.getElementById('notice-list');
+      const keyword = (document.getElementById('notice-search-input')?.value || '').trim().toLowerCase();
+      const notices = loadNotices();
+
+      const filtered = notices.filter(n => {
+        const matchCat = currentNoticeFilter === 'all' || n.category === currentNoticeFilter;
+        const matchText = !keyword ||
+          n.title.toLowerCase().includes(keyword) ||
+          n.content.toLowerCase().includes(keyword) ||
+          n.author.toLowerCase().includes(keyword);
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-msg">조건에 맞는 가정통신문이 없습니다.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(n => `
+        <div class="notice-row" onclick="openNoticeModal('${escapeHtml(n.id)}')">
+          <div class="notice-main">
+            <div class="notice-top-line">
+              <span class="notice-cat-badge ${escapeHtml(n.category)}">${getCategoryLabel(n.category)}</span>
+              <span class="notice-title">${escapeHtml(n.title)}</span>
+            </div>
+            <div class="notice-meta">${escapeHtml(n.author)} · 대상: ${escapeHtml(n.target)} · ${escapeHtml(n.date)}</div>
+          </div>
+          <span class="notice-arrow">보기 ›</span>
+        </div>
+      `).join('');
+    }
+
+    function openNoticeModal(id) {
+      const notices = loadNotices();
+      const target = notices.find(n => n.id === id);
+      if (!target) return;
+
+      activeModalNoticeId = id;
+      const badgeEl = document.getElementById('modal-notice-badge');
+      badgeEl.className = `notice-cat-badge ${target.category}`;
+      badgeEl.innerText = getCategoryLabel(target.category);
+
+      document.getElementById('modal-notice-title').innerText = target.title;
+      document.getElementById('modal-notice-meta').innerText = `${target.author} · ${target.date}`;
+      document.getElementById('modal-notice-content').innerText = target.content;
+      document.getElementById('modal-notice-target').innerText = `대상: ${target.target}`;
+
+      document.getElementById('notice-modal').classList.add('open');
+    }
+
+    function closeNoticeModal(e) {
+      if (e && e.target !== document.getElementById('notice-modal')) return;
+      document.getElementById('notice-modal').classList.remove('open');
+      activeModalNoticeId = null;
+    }
+
+    function deleteCurrentNotice() {
+      if (!activeModalNoticeId) return;
+      if (!confirm('이 가정통신문을 삭제할까요?')) return;
+
+      const notices = loadNotices().filter(n => n.id !== activeModalNoticeId);
+      saveNotices(notices);
+      document.getElementById('notice-modal').classList.remove('open');
+      activeModalNoticeId = null;
+      renderNotices();
+    }
+
+    // ==========================================
     // 🎵 Web Audio API 기반 잔잔한 로파이 피아노 패드 BGM
     // ==========================================
     let audioCtx = null;
@@ -704,10 +1220,10 @@
     let bgmTimer = null;
 
     const calmChords = [
-      [174.61, 220.00, 261.63, 329.63], // Fmaj7
-      [164.81, 196.00, 246.94, 293.66], // Em7
-      [146.83, 174.61, 220.00, 261.63], // Dm7
-      [130.81, 196.00, 246.94, 329.63]  // Cmaj7
+      [174.61, 220.00, 261.63, 329.63],
+      [164.81, 196.00, 246.94, 293.66],
+      [146.83, 174.61, 220.00, 261.63],
+      [130.81, 196.00, 246.94, 329.63]
     ];
     let chordIndex = 0;
 
@@ -1178,6 +1694,7 @@
         document.getElementById('first-period-time').value = savedStartTime;
       }
 
+      renderNotices();
       updateDateView();
 
       const saved = localStorage.getItem('upschool_config');
